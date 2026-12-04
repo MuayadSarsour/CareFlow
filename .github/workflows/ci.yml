@@ -1,0 +1,137 @@
+# CareFlow - CI pipeline (Spring Boot + Maven)
+# Stages: 1. Code style -> 2. Tests + coverage -> 3. Build JAR -> 4. (optional) Discord alert
+
+name: CareFlow CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:          # lets you run the pipeline by hand from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:                  # a new push cancels the older run of the same branch
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code-style:
+    name: 1. Code style (Checkstyle)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Make mvnw executable
+        run: chmod +x mvnw
+
+      - name: Run Checkstyle
+        run: ./mvnw -B -ntp checkstyle:check
+
+      - name: Upload Checkstyle report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkstyle-report
+          path: target/checkstyle-result.xml
+          if-no-files-found: ignore
+
+  test:
+    name: 2. Tests + coverage (JaCoCo)
+    needs: code-style
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Make mvnw executable
+        run: chmod +x mvnw
+
+      - name: Run tests and check coverage (minimum 70%)
+        run: ./mvnw -B -ntp verify
+
+      - name: Write test and coverage summary
+        if: always()
+        run: python3 .github/scripts/ci_report.py 70
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: target/surefire-reports/
+          if-no-files-found: ignore
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: target/site/jacoco/
+          if-no-files-found: ignore
+
+  build:
+    name: 3. Build JAR
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Make mvnw executable
+        run: chmod +x mvnw
+
+      - name: Package the application
+        run: ./mvnw -B -ntp package -DskipTests
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: careflow-jar
+          path: target/*.jar
+
+      - name: Write JAR size to the run summary
+        run: echo "### Built $(ls target/*.jar | xargs -n1 basename) ($(du -h target/*.jar | cut -f1))" >> "$GITHUB_STEP_SUMMARY"
+
+  notify:
+    name: 4. Discord alert (optional)
+    needs: [ code-style, test, build ]
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      RESULT: ${{ (needs.code-style.result == 'success' && needs.test.result == 'success' && needs.build.result == 'success') && 'passed' || 'failed' }}
+    steps:
+      - name: Send the result to Discord
+        if: env.DISCORD_WEBHOOK != ''
+        run: |
+          MESSAGE="CareFlow CI ${RESULT} on ${GITHUB_REF_NAME}: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          jq -n --arg content "$MESSAGE" '{content: $content}' | curl -sS -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
+
+      - name: No Discord secret
+        if: env.DISCORD_WEBHOOK == ''
+        run: echo "DISCORD_WEBHOOK secret is not set, so no alert was sent. Pipeline result - ${RESULT}"
