@@ -186,6 +186,7 @@ A story is considered done when:
 - [ ] Code follows team standards (Checkstyle passes in the CI pipeline)
 - [ ] All acceptance criteria met
 - [ ] Unit tests written and passing (minimum 70% coverage, checked by JaCoCo)
+- [ ] Integration tests pass
 - [ ] CI pipeline is green on the pull request
 - [ ] Code reviewed by at least one team member
 - [ ] Pull request approved
@@ -354,8 +355,9 @@ Sprint 1 will be successful if:
 ## Project Board Update
 
 - [x] Selected stories linked to the Sprint 1 milestone (issues #1, #9 and #10)
-- [ ] Selected stories moved from "Backlog" to "To Do" on the CareFlow Project Board
-- [ ] Each selected story assigned to its lead on GitHub
+- [x] Selected stories moved from "Backlog" to "To Do" on the CareFlow Project Board
+- [x] Each selected story assigned to its lead on GitHub
+- [x] Tasks kept as a checklist inside each story issue (separate sub-task issues are optional)
 
 ---
 
@@ -364,3 +366,20 @@ Sprint 1 will be successful if:
 - Story points come from the product backlog (`docs/product-backlog.md`) and can be updated by the team at the next planning meeting.
 - Story T1 was finished early: the project structure (30 Nov), the core entities and services (3 Dec) and the CI pipeline (4 Dec). The pipeline now checks every pull request, so `main` must stay green.
 - Unfinished work at the end of the sprint goes back to the Product Backlog and is planned again in Sprint 2.
+
+---
+
+## Team Sign-off
+
+**Prepared by:** Ehab Mohra (Scrum Master)  
+**Date:** 6 December 2026  
+**Reviewed by Team:** Muayad Sarsour, Ehab Mohra, Iyad, Malek
+
+**Team Commitment:**  
+We commit to working together, communicating openly, supporting each other, and delivering our best work this sprint.
+
+**Signatures:**
+- Muayad Sarsour - 6/12/2026
+- Ehab Mohra - 6/12/2026
+- Iyad - 6/12/2026
+- Malek - 6/12/2026
