@@ -9,7 +9,7 @@ class CiCdDemoTest {
 
     @Test
     void demoTest() {
-        assertEquals(5, 2 + 2,
-                "Intentional failure for CI/CD demonstration");
+        assertEquals(4, 2 + 2,
+        "The calculation should return 4");
     }
 }
