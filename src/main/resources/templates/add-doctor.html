@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>CareFlow - Add Doctor</title>
+</head>
+
+<body>
+<section class="form-card">
+
+    <h1>Add New Doctor</h1>
+    <p>Enter the doctor's information below.</p>
+<div class="error-message"
+     th:if="${error}"
+     th:text="${error}">
+</div>
+
+<div class="success-message"
+     th:if="${success}"
+     th:text="${success}">
+</div>
+    <form th:action="@{/doctors/add}"
+          th:object="${doctor}"
+          method="post">
+
+        <label>Full Name</label>
+        <input type="text"
+               th:field="*{name}"
+               placeholder="Enter doctor's name"
+               required>
+
+        <label>Specialization</label>
+        <input type="text"
+               th:field="*{specialization}"
+               placeholder="Enter specialization"
+               required>
+
+        <label>Phone Number</label>
+  <input type="tel"
+       th:field="*{phone}"
+       placeholder="Enter phone number"
+       pattern="05[0-9]{8}"
+       maxlength="10"
+       title="Enter a valid 10-digit mobile number"
+       required>
+
+        <label>Consultation Fee</label>
+        <input type="number"
+               th:field="*{consultationFee}"
+               placeholder="Enter consultation fee"
+               min="0"
+               step="0.01"
+               required>
+
+        <button type="submit">
+            Add Doctor
+        </button>
+
+        <a th:href="@{/doctors}"
+           style="display:block; text-align:center; margin-top:20px; color:#087f8c;">
+            Back to Doctors
+        </a>
+
+    </form>
+
+</section>
+</body>
+</html>

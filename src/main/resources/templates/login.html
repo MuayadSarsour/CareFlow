@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>CareFlow - Login</title>
+</head>
+
+<body>
+<section class="form-card">
+
+    <h1>Welcome Back</h1>
+    <p>Sign in to your CareFlow account.</p>
+
+    <div th:if="${param.error}"
+         style="background:#fee2e2; color:#b91c1c;
+         padding:12px; border-radius:8px; margin:15px 0;">
+        Invalid username or password.
+    </div>
+
+    <div th:if="${param.logout}"
+         style="background:#dcfce7; color:#166534;
+         padding:12px; border-radius:8px; margin:15px 0;">
+        You have been logged out successfully.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <label>Username</label>
+        <input type="text"
+               name="username"
+               placeholder="Enter your username"
+               autocomplete="username"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter your password"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit">
+            Sign In
+        </button>
+
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        New patient?
+        <a th:href="@{/register}"
+           style="color:#087f8c;">
+            Register Patient
+        </a>
+    </p>
+
+</section>
+</body>
+</html>

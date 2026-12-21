@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>CareFlow - Doctors</title>
+</head>
+
+<body>
+<section class="doctors-page">
+
+    <h1>Our Doctors</h1>
+    <p>Find the right doctor for your healthcare needs.</p>
+<a th:href="@{/doctors/add}" sec:authorize="isAuthenticated()"
+   style="display:inline-block;
+   background:#087f8c;
+   color:white;
+   padding:12px 24px;
+   border-radius:8px;
+   text-decoration:none;
+   margin-top:15px;">
+    + Add Doctor
+</a>
+    <form th:action="@{/doctors}" method="get"
+          style="display:flex; gap:10px; margin:25px 0;">
+
+        <input type="text" name="keyword"
+               th:value="${keyword}"
+               placeholder="Search by doctor name..."
+               style="flex:1; padding:14px; border:1px solid #ddd; border-radius:8px;">
+
+        <button type="submit"
+                style="background:#087f8c; color:white; padding:14px 25px; border:0; border-radius:8px; cursor:pointer;">
+            Search
+        </button>
+
+    </form>
+
+    <div class="services-grid">
+
+        <div class="service-card"
+             th:each="doctor : ${doctors}">
+
+            <div style="font-size:36px; margin-bottom:15px;">
+                🩺
+            </div>
+
+            <h3 th:text="${doctor.name}">Doctor Name</h3>
+
+            <p th:text="${doctor.specialization}">
+                Specialization
+            </p>
+
+            <p>
+                Phone:
+                <span th:text="${doctor.phone}"></span>
+            </p>
+
+            <p>
+                Consultation Fee:
+                <span th:text="${doctor.consultationFee}"></span>
+            </p>
+<a sec:authorize="isAuthenticated()" th:href="@{/doctors/edit/{id}(id=${doctor.id})}"
+   style="display:inline-block; margin-top:15px;
+   padding:10px 20px; background:#087f8c;
+   color:white; border-radius:8px;
+   text-decoration:none;">
+    Edit Doctor
+</a>
+        </div>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(doctors)}"
+         style="text-align:center; padding:40px; background:white; border-radius:12px;">
+
+        <h3>No doctors found</h3>
+        <p>There are no doctors matching your search.</p>
+
+    </div>
+
+</section>
+</body>
+</html>
