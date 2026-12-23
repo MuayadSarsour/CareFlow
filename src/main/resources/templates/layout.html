@@ -10,23 +10,31 @@
 </head>
 <body>
 
-    <header>
+    <header class="site-header">
         <nav class="navbar">
-            <a class="logo" th:href="@{/}">CareFlow</a>
+            <a class="logo" th:href="@{/}">
+                <span class="logo-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>
+                        <path d="M3.2 12h4.3l1.5-3 3 6 1.5-3h7.3"/>
+                    </svg>
+                </span>
+                CareFlow
+            </a>
 
             <ul class="nav-links">
                 <li><a th:href="@{/}">Home</a></li>
                 <li><a th:href="@{/doctors}">Doctors</a></li>
                 <li><a th:href="@{/register}">Register</a></li>
-   <li sec:authorize="isAnonymous()">
-    <a th:href="@{/login}">Login</a>
-</li>
-
-<li sec:authorize="isAuthenticated()">
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Logout</button>
-    </form>
-</li>
+                <li sec:authorize="isAnonymous()">
+                    <a th:href="@{/login}" class="nav-cta">Login</a>
+                </li>
+                <li sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit">Logout</button>
+                    </form>
+                </li>
             </ul>
         </nav>
     </header>
@@ -38,6 +46,19 @@
     <footer>
         <p>&copy; 2026 CareFlow. All rights reserved.</p>
     </footer>
+
+    <script>
+        // Highlight the link of the page that is open now
+        (function () {
+            var path = window.location.pathname.replace(/\/$/, '') || '/';
+            document.querySelectorAll('.nav-links a').forEach(function (link) {
+                var href = (link.getAttribute('href') || '').replace(/\/$/, '') || '/';
+                if (href === path) {
+                    link.classList.add('active');
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
