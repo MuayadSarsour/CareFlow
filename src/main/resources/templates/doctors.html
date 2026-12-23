@@ -43,7 +43,7 @@
             <p>Find the right doctor for your healthcare needs.</p>
         </div>
 
-        <a th:href="@{/doctors/add}" sec:authorize="isAuthenticated()" class="btn-add-doctor">
+        <a th:href="@{/doctors/add}" sec:authorize="hasRole('ADMIN')" class="btn-add-doctor">
             <svg class="d-icon"><use href="#d-plus"/></svg>
             Add Doctor
         </a>
@@ -99,7 +99,7 @@
                 </li>
             </ul>
 
-            <a sec:authorize="isAuthenticated()"
+            <a sec:authorize="hasRole('ADMIN')"
                th:href="@{/doctors/edit/{id}(id=${doctor.id})}"
                class="btn-edit-doctor">
                 <svg class="d-icon"><use href="#d-edit"/></svg>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>CareFlow - Access denied</title>
+</head>
+
+<body>
+<section class="form-card">
+    <h1>Access denied</h1>
+    <p>You do not have permission to open this page.</p>
+    <a th:href="@{/}">Back to home</a>
+</section>
+</body>
+</html>
