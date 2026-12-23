@@ -9,68 +9,147 @@
 <body>
 <section class="home-page">
 
-    <div class="hero">
-        <div class="hero-content">
-            <span class="hero-label">
-                HEALTHCARE MANAGEMENT
-            </span>
+    <!-- Icons used on this page -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="h-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>
+        </symbol>
+        <symbol id="h-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+        </symbol>
+        <symbol id="h-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+        </symbol>
+        <symbol id="h-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+        </symbol>
+        <symbol id="h-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>
+        </symbol>
+        <symbol id="h-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </symbol>
+        <symbol id="h-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>
+        </symbol>
+    </svg>
 
-            <h1>Better care starts here.</h1>
+    <!-- 1. Hero -->
+    <div class="home-hero">
+        <div class="home-hero-inner">
 
-            <p>
-                Manage doctors, patients and appointments
-                easily with CareFlow.
-            </p>
+            <div class="hero-content">
+                <span class="hero-label">HEALTHCARE MANAGEMENT</span>
+                <h1>Better care starts here.</h1>
+                <p>Manage doctors, patients and appointments easily with CareFlow.</p>
 
-            <div class="hero-actions">
-                <a th:href="@{/doctors}" class="btn-primary">
-                    View Doctors
-                </a>
-
-                <a th:href="@{/register}" class="btn-secondary">
-                    Register Patient
-                </a>
+                <div class="hero-actions">
+                    <a th:href="@{/doctors}" class="btn-hero">
+                        View Doctors
+                        <svg class="h-icon"><use href="#h-arrow"/></svg>
+                    </a>
+                    <a th:href="@{/register}" class="btn-hero-ghost">Register Patient</a>
+                </div>
             </div>
-        </div>
 
-        <div class="hero-symbol">
-            <svg viewBox="0 0 100 100"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="4"
-                 stroke-linecap="round"
-                 stroke-linejoin="round">
-                <path d="M50 85 L15 50 C-5 20 30 5 50 30 C70 5 105 20 85 50 Z"/>
-                <path d="M15 50 H35 L43 35 L55 65 L63 50 H85"/>
-            </svg>
+            <div class="hero-glass">
+                <div class="hero-glass-head">
+                    <span class="hg-icon"><svg class="h-icon"><use href="#h-calendar"/></svg></span>
+                    <div>
+                        <strong>Book in 3 steps</strong>
+                        <small>Simple and fast</small>
+                    </div>
+                </div>
+
+                <ol class="hero-steps">
+                    <li>
+                        <span class="step-num">1</span>
+                        <div><strong>Choose a department</strong><small>Find the care you need</small></div>
+                    </li>
+                    <li>
+                        <span class="step-num">2</span>
+                        <div><strong>Pick a doctor</strong><small>See each doctor's specialization</small></div>
+                    </li>
+                    <li>
+                        <span class="step-num">3</span>
+                        <div><strong>Select a free time</strong><small>Only available times are shown</small></div>
+                    </li>
+                </ol>
+
+                <a th:href="@{/login}" class="hero-glass-btn">Book an appointment</a>
+            </div>
+
         </div>
     </div>
 
-    <h2 class="section-title">Our Services</h2>
+    <!-- 2. Services -->
+    <div class="home-section">
+        <span class="section-kicker">WHAT WE OFFER</span>
+        <h2 class="section-title">Our Services</h2>
 
-    <div class="services-grid">
+        <div class="services-grid">
 
-        <div class="service-card">
-            <div class="service-icon">🩺</div>
-            <h3>Doctors</h3>
-            <p>Explore our doctors and medical specialties.</p>
-            <a th:href="@{/doctors}">View Doctors</a>
+            <div class="service-card">
+                <div class="service-icon"><svg class="h-icon"><use href="#h-steth"/></svg></div>
+                <h3>Doctors</h3>
+                <p>Explore our doctors and medical specialties.</p>
+                <a th:href="@{/doctors}">View Doctors <svg class="h-icon"><use href="#h-arrow"/></svg></a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><svg class="h-icon"><use href="#h-user"/></svg></div>
+                <h3>Patients</h3>
+                <p>Register and manage patient information.</p>
+                <a th:href="@{/register}">Register Now <svg class="h-icon"><use href="#h-arrow"/></svg></a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><svg class="h-icon"><use href="#h-calendar"/></svg></div>
+                <h3>Appointments</h3>
+                <p>Access your account and manage your visits.</p>
+                <a th:href="@{/login}">Login <svg class="h-icon"><use href="#h-arrow"/></svg></a>
+            </div>
+
         </div>
+    </div>
 
-        <div class="service-card">
-            <div class="service-icon">👤</div>
-            <h3>Patients</h3>
-            <p>Register and manage patient information.</p>
-            <a th:href="@{/register}">Register Now</a>
+    <!-- 3. How it works -->
+    <div class="home-section">
+        <span class="section-kicker">HOW IT WORKS</span>
+        <h2 class="section-title">Your visit in three steps</h2>
+
+        <div class="steps-row">
+            <div class="step-card">
+                <span class="step-circle"><svg class="h-icon"><use href="#h-userplus"/></svg></span>
+                <span class="step-tag">Step 1</span>
+                <h3>Register</h3>
+                <p>Create your patient account.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-circle"><svg class="h-icon"><use href="#h-search"/></svg></span>
+                <span class="step-tag">Step 2</span>
+                <h3>Choose a doctor</h3>
+                <p>Browse doctors by specialization.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-circle"><svg class="h-icon"><use href="#h-check"/></svg></span>
+                <span class="step-tag">Step 3</span>
+                <h3>Book your visit</h3>
+                <p>Pick a free time that suits you.</p>
+            </div>
         </div>
+    </div>
 
-        <div class="service-card">
-            <div class="service-icon">📅</div>
-            <h3>Appointments</h3>
-            <p>Access your account and manage your visits.</p>
-            <a th:href="@{/login}">Login</a>
+    <!-- 4. Call to action -->
+    <div class="cta-band">
+        <div>
+            <h2>Ready to book your visit?</h2>
+            <p>Create your patient account to start booking.</p>
         </div>
-
+        <a th:href="@{/register}" class="btn-hero">
+            Register now
+            <svg class="h-icon"><use href="#h-arrow"/></svg>
+        </a>
     </div>
 
 </section>
