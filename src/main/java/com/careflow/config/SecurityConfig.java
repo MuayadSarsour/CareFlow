@@ -14,8 +14,7 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
          .requestMatchers(org.springframework.http.HttpMethod.GET, "/doctors").permitAll()
-.requestMatchers("/", "/register", "/login", "/css/**").permitAll()
-                .anyRequest().authenticated()
+         .requestMatchers("/", "/register", "/login", "/css/**", "/images/**").permitAll()                .anyRequest().authenticated()
             )
             .formLogin(form -> form
                 .loginPage("/login")
