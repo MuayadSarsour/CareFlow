@@ -912,3 +912,330 @@ footer {
         padding: 30px 24px;
     }
 }
+
+/* =========================================================
+   Redesign: doctors page
+   ========================================================= */
+
+.d-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* ---------- Header ---------- */
+
+.doctors-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.doctors-page .doctors-header h1 {
+    color: var(--text);
+    font-size: 38px;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+}
+
+.doctors-page .doctors-header p {
+    font-size: 16px;
+}
+
+.btn-add-doctor {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 14px;
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(8, 127, 140, 0.28);
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-add-doctor:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* ---------- Search ---------- */
+
+.doctor-search {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(30, 41, 59, 0.05);
+}
+
+.doctor-search-field {
+    position: relative;
+    flex: 1;
+}
+
+.doctor-search-field .d-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.doctor-search-field input {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px 0 46px;
+    border: 0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.doctor-search-field input:focus {
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.18);
+}
+
+.doctor-search button {
+    padding: 0 28px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.doctor-search button:hover {
+    background: var(--primary-dark);
+}
+
+.search-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.clear-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.clear-search .d-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.clear-search:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Cards ---------- */
+
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.doctor-card {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(30, 41, 59, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(8, 127, 140, 0.35);
+    box-shadow: 0 18px 40px rgba(8, 127, 140, 0.14);
+}
+
+.doctor-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.doctor-avatar {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #087f8c, #0ea5a4);
+    box-shadow: 0 10px 22px rgba(8, 127, 140, 0.3);
+}
+
+.doctor-avatar .d-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.doctor-status {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.doctor-status.inactive {
+    background: #f1f5f9;
+    color: var(--muted);
+}
+
+.doctor-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.doctor-specialty {
+    align-self: flex-start;
+    padding: 5px 12px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: #e0f2f1;
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.doctor-info {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    padding-top: 16px;
+    margin-bottom: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.doctor-info li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.doctor-info .d-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--primary);
+}
+
+.doctor-info strong {
+    color: var(--text);
+}
+
+.btn-edit-doctor {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(8, 127, 140, 0.35);
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-edit-doctor .d-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.btn-edit-doctor:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* ---------- Empty state ---------- */
+
+.doctors-empty {
+    padding: 56px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed var(--border);
+    border-radius: 20px;
+}
+
+.doctors-empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e0f2f1;
+    color: var(--primary);
+}
+
+.doctors-empty-icon .d-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.doctors-empty h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.doctors-empty p {
+    margin-bottom: 14px;
+}
+
+@media (max-width: 600px) {
+    .doctors-page .doctors-header h1 {
+        font-size: 30px;
+    }
+
+    .doctor-search {
+        flex-direction: column;
+    }
+
+    .doctor-search button {
+        height: 46px;
+    }
+}
+
+/* Logout button uses the same font as the other links */
+.nav-links form button {
+    font-family: inherit;
+    line-height: inherit;
+}

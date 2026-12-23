@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       th:replace="~{layout :: layout(~{::title}, ~{::section})}">
 
 <head>
@@ -9,74 +10,111 @@
 <body>
 <section class="doctors-page">
 
-    <h1>Our Doctors</h1>
-    <p>Find the right doctor for your healthcare needs.</p>
-<a th:href="@{/doctors/add}" sec:authorize="isAuthenticated()"
-   style="display:inline-block;
-   background:#087f8c;
-   color:white;
-   padding:12px 24px;
-   border-radius:8px;
-   text-decoration:none;
-   margin-top:15px;">
-    + Add Doctor
-</a>
-    <form th:action="@{/doctors}" method="get"
-          style="display:flex; gap:10px; margin:25px 0;">
+    <!-- Icons used on this page -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="d-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>
+        </symbol>
+        <symbol id="d-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </symbol>
+        <symbol id="d-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+        </symbol>
+        <symbol id="d-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/>
+        </symbol>
+        <symbol id="d-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2M2 10h20M6 6V4h12v2"/>
+        </symbol>
+        <symbol id="d-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </symbol>
+        <symbol id="d-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6 6 18"/>
+        </symbol>
+    </svg>
 
-        <input type="text" name="keyword"
-               th:value="${keyword}"
-               placeholder="Search by doctor name..."
-               style="flex:1; padding:14px; border:1px solid #ddd; border-radius:8px;">
+    <!-- Page header -->
+    <div class="doctors-header">
+        <div>
+            <span class="section-kicker">OUR TEAM</span>
+            <h1>Our Doctors</h1>
+            <p>Find the right doctor for your healthcare needs.</p>
+        </div>
 
-        <button type="submit"
-                style="background:#087f8c; color:white; padding:14px 25px; border:0; border-radius:8px; cursor:pointer;">
-            Search
-        </button>
+        <a th:href="@{/doctors/add}" sec:authorize="isAuthenticated()" class="btn-add-doctor">
+            <svg class="d-icon"><use href="#d-plus"/></svg>
+            Add Doctor
+        </a>
+    </div>
 
+    <!-- Search -->
+    <form th:action="@{/doctors}" method="get" class="doctor-search">
+        <div class="doctor-search-field">
+            <svg class="d-icon"><use href="#d-search"/></svg>
+            <input type="text" name="keyword"
+                   th:value="${keyword}"
+                   placeholder="Search by doctor name..."
+                   aria-label="Search by doctor name">
+        </div>
+        <button type="submit">Search</button>
     </form>
 
-    <div class="services-grid">
+    <!-- Result line (only when searching) -->
+    <div class="search-result" th:if="${not #strings.isEmpty(#strings.trim(keyword))}">
+        <span>
+            <strong th:text="${#lists.size(doctors)}">0</strong> result(s) for
+            "<span th:text="${keyword}">keyword</span>"
+        </span>
+        <a th:href="@{/doctors}" class="clear-search">
+            <svg class="d-icon"><use href="#d-close"/></svg>
+            Clear search
+        </a>
+    </div>
 
-        <div class="service-card"
-             th:each="doctor : ${doctors}">
+    <!-- Doctor cards -->
+    <div class="doctors-grid">
 
-            <div style="font-size:36px; margin-bottom:15px;">
-                🩺
+        <article class="doctor-card" th:each="doctor : ${doctors}">
+
+            <div class="doctor-card-top">
+                <span class="doctor-avatar"><svg class="d-icon"><use href="#d-steth"/></svg></span>
+
+                <span class="doctor-status" th:if="${doctor.active}">Available</span>
+                <span class="doctor-status inactive" th:unless="${doctor.active}">Inactive</span>
             </div>
 
             <h3 th:text="${doctor.name}">Doctor Name</h3>
+            <span class="doctor-specialty" th:text="${doctor.specialization}">Specialization</span>
 
-            <p th:text="${doctor.specialization}">
-                Specialization
-            </p>
+            <ul class="doctor-info">
+                <li>
+                    <svg class="d-icon"><use href="#d-phone"/></svg>
+                    <span th:text="${doctor.phone}">0599 000 000</span>
+                </li>
+                <li>
+                    <svg class="d-icon"><use href="#d-wallet"/></svg>
+                    <span>Consultation fee: <strong th:text="${doctor.consultationFee}">0</strong></span>
+                </li>
+            </ul>
 
-            <p>
-                Phone:
-                <span th:text="${doctor.phone}"></span>
-            </p>
-
-            <p>
-                Consultation Fee:
-                <span th:text="${doctor.consultationFee}"></span>
-            </p>
-<a sec:authorize="isAuthenticated()" th:href="@{/doctors/edit/{id}(id=${doctor.id})}"
-   style="display:inline-block; margin-top:15px;
-   padding:10px 20px; background:#087f8c;
-   color:white; border-radius:8px;
-   text-decoration:none;">
-    Edit Doctor
-</a>
-        </div>
+            <a sec:authorize="isAuthenticated()"
+               th:href="@{/doctors/edit/{id}(id=${doctor.id})}"
+               class="btn-edit-doctor">
+                <svg class="d-icon"><use href="#d-edit"/></svg>
+                Edit Doctor
+            </a>
+        </article>
 
     </div>
 
-    <div th:if="${#lists.isEmpty(doctors)}"
-         style="text-align:center; padding:40px; background:white; border-radius:12px;">
-
+    <!-- Empty state -->
+    <div class="doctors-empty" th:if="${#lists.isEmpty(doctors)}">
+        <span class="doctors-empty-icon"><svg class="d-icon"><use href="#d-search"/></svg></span>
         <h3>No doctors found</h3>
         <p>There are no doctors matching your search.</p>
-
+        <a th:href="@{/doctors}" class="clear-search">Show all doctors</a>
     </div>
 
 </section>
