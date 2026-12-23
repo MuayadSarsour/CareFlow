@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>Patient Registration - CareFlow</title>
+</head>
+
+<body>
+<section class="form-card">
+
+    <h1>Patient Registration</h1>
+    <p>Please enter your information.</p>
+    <div class="success-message"
+     th:if="${success}"
+     th:text="${success}">
+</div>
+
+<div class="error-message"
+     th:if="${error}"
+     th:text="${error}">
+</div>
+
+    <form th:action="@{/register}" method="post">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="nationalId">National ID</label>
+       <input type="text" id="nationalId"
+       name="nationalId"
+       pattern="[0-9]{9}"
+       maxlength="9"
+       inputmode="numeric"
+       title="National ID must contain 9 digits"
+       required>
+
+        <label for="phone">Phone Number</label>
+    <input type="tel" id="phone"
+       name="phone"
+       pattern="05[0-9]{8}"
+       maxlength="10"
+       placeholder="Enter phone number"
+       title="Enter a valid 10-digit mobile number"
+       required>
+
+        <label for="bloodType">Blood Type</label>
+        <select id="bloodType" name="bloodType" required>
+            <option value="">Select Blood Type</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+        </select>
+<label for="email">Email</label>
+<input type="email" id="email" name="email"
+       placeholder="Enter your email"
+       autocomplete="email" required>
+
+<label for="password">Password</label>
+<input type="password" id="password" name="password"
+       placeholder="Enter your password"
+       autocomplete="new-password" required>
+        <button type="submit">Register</button>
+
+    </form>
+
+</section>
+</body>
+</html>

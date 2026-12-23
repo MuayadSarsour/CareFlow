@@ -17,8 +17,14 @@ public class PatientService {
     }
 
     public Patient addPatient(Patient patient) {
-        return patientRepository.save(patient);
+    if (patientRepository.findByNationalId(
+            patient.getNationalId()).isPresent()) {
+        throw new IllegalArgumentException(
+            "This National ID is already registered.");
     }
+
+    return patientRepository.save(patient);
+}
 
     public List<Patient> getAllPatients() {
         return patientRepository.findAll();

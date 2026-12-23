@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>CareFlow - Edit Doctor</title>
+</head>
+
+<body>
+
+<section class="form-card">
+
+    <h1>Edit Doctor</h1>
+    <p>Update the doctor's information below.</p>
+
+    <form th:action="@{/doctors/edit/{id}(id=${doctor.id})}"
+          th:object="${doctor}"
+          method="post">
+
+        <label>Full Name</label>
+        <input type="text"
+               th:field="*{name}"
+               required>
+
+        <label>Specialization</label>
+        <input type="text"
+               th:field="*{specialization}"
+               required>
+
+        <label>Phone Number</label>
+       <input type="tel"
+       th:field="*{phone}"
+       pattern="05[0-9]{8}"
+       maxlength="10"
+       title="Enter a valid 10-digit mobile number"
+       required>
+
+        <label>Consultation Fee</label>
+        <input type="number"
+               th:field="*{consultationFee}"
+               step="0.01"
+               min="0"
+               required>
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+        <a th:href="@{/doctors}"
+           style="display:block; text-align:center; margin-top:20px; color:#087f8c;">
+            Back to Doctors
+        </a>
+
+    </form>
+
+</section>
+
+</body>
+</html>

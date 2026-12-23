@@ -84,4 +84,7 @@ public class Doctor {
     public void setActive(boolean active) {
         this.active = active;
     }
+    public void setId(Long id) {
+    this.id = id;
+}
 }

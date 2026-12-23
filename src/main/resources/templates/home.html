@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>CareFlow - Home</title>
+</head>
+
+<body>
+<section class="home-page">
+
+    <div class="hero">
+        <div class="hero-content">
+            <span class="hero-label">
+                HEALTHCARE MANAGEMENT
+            </span>
+
+            <h1>Better care starts here.</h1>
+
+            <p>
+                Manage doctors, patients and appointments
+                easily with CareFlow.
+            </p>
+
+            <div class="hero-actions">
+                <a th:href="@{/doctors}" class="btn-primary">
+                    View Doctors
+                </a>
+
+                <a th:href="@{/register}" class="btn-secondary">
+                    Register Patient
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-symbol">
+            <svg viewBox="0 0 100 100"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="4"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M50 85 L15 50 C-5 20 30 5 50 30 C70 5 105 20 85 50 Z"/>
+                <path d="M15 50 H35 L43 35 L55 65 L63 50 H85"/>
+            </svg>
+        </div>
+    </div>
+
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>Doctors</h3>
+            <p>Explore our doctors and medical specialties.</p>
+            <a th:href="@{/doctors}">View Doctors</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">👤</div>
+            <h3>Patients</h3>
+            <p>Register and manage patient information.</p>
+            <a th:href="@{/register}">Register Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📅</div>
+            <h3>Appointments</h3>
+            <p>Access your account and manage your visits.</p>
+            <a th:href="@{/login}">Login</a>
+        </div>
+
+    </div>
+
+</section>
+</body>
+
+</html>
