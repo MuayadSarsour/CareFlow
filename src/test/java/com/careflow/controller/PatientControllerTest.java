@@ -14,13 +14,17 @@ import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 
 import com.careflow.entity.Patient;
-import com.careflow.service.PatientService;
+import com.careflow.service.EmailAlreadyExistsException;
+import com.careflow.service.RegistrationService;
 
 @ExtendWith(MockitoExtension.class)
 class PatientControllerTest {
 
+    private static final String EMAIL = "ahmad@example.com";
+    private static final String PASSWORD = "secret-123";
+
     @Mock
-    private PatientService patientService;
+    private RegistrationService registrationService;
 
     private PatientController controller;
 
@@ -28,7 +32,7 @@ class PatientControllerTest {
 
     @BeforeEach
     void setUp() {
-        controller = new PatientController(patientService);
+        controller = new PatientController(registrationService);
         model = new ExtendedModelMap();
     }
 
@@ -46,11 +50,11 @@ class PatientControllerTest {
         Patient patient = validPatient();
         patient.setNationalId("12345");
 
-        String view = controller.savePatient(patient, model);
+        String view = controller.savePatient(patient, EMAIL, PASSWORD, model);
 
         assertEquals("register", view);
         assertEquals("National ID must contain 9 digits.", model.getAttribute("error"));
-        verifyNoInteractions(patientService);
+        verifyNoInteractions(registrationService);
     }
 
     @Test
@@ -58,9 +62,9 @@ class PatientControllerTest {
         Patient patient = validPatient();
         patient.setNationalId(null);
 
-        assertEquals("register", controller.savePatient(patient, model));
+        assertEquals("register", controller.savePatient(patient, EMAIL, PASSWORD, model));
         assertEquals("National ID must contain 9 digits.", model.getAttribute("error"));
-        verifyNoInteractions(patientService);
+        verifyNoInteractions(registrationService);
     }
 
     @Test
@@ -68,9 +72,9 @@ class PatientControllerTest {
         Patient patient = validPatient();
         patient.setPhone("123");
 
-        assertEquals("register", controller.savePatient(patient, model));
+        assertEquals("register", controller.savePatient(patient, EMAIL, PASSWORD, model));
         assertEquals("Invalid phone number.", model.getAttribute("error"));
-        verifyNoInteractions(patientService);
+        verifyNoInteractions(registrationService);
     }
 
     @Test
@@ -78,9 +82,9 @@ class PatientControllerTest {
         Patient patient = validPatient();
         patient.setName("   ");
 
-        assertEquals("register", controller.savePatient(patient, model));
+        assertEquals("register", controller.savePatient(patient, EMAIL, PASSWORD, model));
         assertEquals("Full name is required.", model.getAttribute("error"));
-        verifyNoInteractions(patientService);
+        verifyNoInteractions(registrationService);
     }
 
     @Test
@@ -88,37 +92,63 @@ class PatientControllerTest {
         Patient patient = validPatient();
         patient.setBloodType("X");
 
-        assertEquals("register", controller.savePatient(patient, model));
+        assertEquals("register", controller.savePatient(patient, EMAIL, PASSWORD, model));
         assertEquals("Please select a valid blood type.", model.getAttribute("error"));
-        verifyNoInteractions(patientService);
+        verifyNoInteractions(registrationService);
     }
 
     @Test
     void savePatientRegistersAValidPatient() {
         Patient patient = validPatient();
-        when(patientService.addPatient(patient)).thenReturn(patient);
+        when(registrationService.registerPatient(patient, EMAIL, PASSWORD)).thenReturn(patient);
 
-        assertEquals("register", controller.savePatient(patient, model));
+        assertEquals("register", controller.savePatient(patient, EMAIL, PASSWORD, model));
         assertEquals("Patient registered successfully!", model.getAttribute("success"));
-        verify(patientService).addPatient(patient);
+        verify(registrationService).registerPatient(patient, EMAIL, PASSWORD);
     }
 
     @Test
     void savePatientShowsTheMessageWhenNationalIdIsAlreadyRegistered() {
         Patient patient = validPatient();
-        when(patientService.addPatient(patient))
+        when(registrationService.registerPatient(patient, EMAIL, PASSWORD))
                 .thenThrow(new IllegalArgumentException("This National ID is already registered."));
 
-        assertEquals("register", controller.savePatient(patient, model));
+        assertEquals("register", controller.savePatient(patient, EMAIL, PASSWORD, model));
         assertEquals("This National ID is already registered.", model.getAttribute("error"));
     }
 
     @Test
     void savePatientShowsAGeneralMessageWhenSavingFails() {
         Patient patient = validPatient();
-        when(patientService.addPatient(patient)).thenThrow(new RuntimeException("Database is down"));
+        when(registrationService.registerPatient(patient, EMAIL, PASSWORD))
+                .thenThrow(new RuntimeException("Database is down"));
 
-        assertEquals("register", controller.savePatient(patient, model));
+        assertEquals("register", controller.savePatient(patient, EMAIL, PASSWORD, model));
         assertEquals("Registration failed. Please check your information.", model.getAttribute("error"));
+    }
+
+    @Test
+    void savePatientRejectsInvalidEmail() {
+        assertEquals("register", controller.savePatient(validPatient(), "not-an-email", PASSWORD, model));
+        assertEquals("Please enter a valid email.", model.getAttribute("error"));
+        verifyNoInteractions(registrationService);
+    }
+
+    @Test
+    void savePatientRejectsShortPassword() {
+        assertEquals("register", controller.savePatient(validPatient(), EMAIL, "1234567", model));
+        assertEquals("Password must be at least 8 characters", model.getAttribute("error"));
+        verifyNoInteractions(registrationService);
+    }
+
+    @Test
+    void savePatientShowsALoginLinkWhenEmailIsAlreadyRegistered() {
+        Patient patient = validPatient();
+        when(registrationService.registerPatient(patient, EMAIL, PASSWORD))
+                .thenThrow(new EmailAlreadyExistsException());
+
+        assertEquals("register", controller.savePatient(patient, EMAIL, PASSWORD, model));
+        assertEquals("An account with this email already exists", model.getAttribute("error"));
+        assertEquals(true, model.getAttribute("showLoginLink"));
     }
 }

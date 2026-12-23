@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>CareFlow - My Page</title>
+</head>
+
+<body>
+<section class="home-page">
+    <div class="home-section">
+        <span class="section-kicker">MY PAGE</span>
+        <h1 class="section-title" th:text="${heading}">Home</h1>
+        <p>Signed in as <strong sec:authentication="name">email</strong></p>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h3>Doctors</h3>
+                <p>See our doctors and their specializations.</p>
+                <a th:href="@{/doctors}">View Doctors</a>
+            </div>
+
+            <div class="service-card" sec:authorize="hasRole('ADMIN')">
+                <h3>Add Doctor</h3>
+                <p>Create a new doctor profile.</p>
+                <a th:href="@{/doctors/add}">Add Doctor</a>
+            </div>
+
+            <div class="service-card" sec:authorize="hasRole('RECEPTIONIST')">
+                <h3>Register Patient</h3>
+                <p>Create an account for a new patient.</p>
+                <a th:href="@{/register}">Register Patient</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+</body>
+</html>

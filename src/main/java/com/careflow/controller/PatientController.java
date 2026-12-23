@@ -1,20 +1,22 @@
 package com.careflow.controller;
 
 import com.careflow.entity.Patient;
-import com.careflow.service.PatientService;
+import com.careflow.service.EmailAlreadyExistsException;
+import com.careflow.service.RegistrationService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
 @Controller
 public class PatientController {
 
-    private final PatientService patientService;
+    private final RegistrationService registrationService;
 
-    public PatientController(PatientService patientService) {
-        this.patientService = patientService;
+    public PatientController(RegistrationService registrationService) {
+        this.registrationService = registrationService;
     }
 
     @GetMapping("/register")
@@ -24,6 +26,8 @@ public class PatientController {
 
     @PostMapping("/register")
     public String savePatient(@ModelAttribute Patient patient,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) String password,
             Model model) {
         if (patient.getNationalId() == null ||
                 !patient.getNationalId().matches("[0-9]{9}")) {
@@ -59,16 +63,36 @@ public class PatientController {
 
             return "register";
         }
-   try {
-    patientService.addPatient(patient);
-    model.addAttribute("success",
-        "Patient registered successfully!");
-} catch (IllegalArgumentException e) {
-    model.addAttribute("error", e.getMessage());
-} catch (Exception e) {
-    model.addAttribute("error",
-        "Registration failed. Please check your information.");
-}
+
+        if (email == null || !email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+
+            model.addAttribute("error",
+                    "Please enter a valid email.");
+
+            return "register";
+        }
+
+        if (password == null || password.length() < 8) {
+
+            model.addAttribute("error",
+                    "Password must be at least 8 characters");
+
+            return "register";
+        }
+
+        try {
+            registrationService.registerPatient(patient, email, password);
+            model.addAttribute("success",
+                    "Patient registered successfully!");
+        } catch (EmailAlreadyExistsException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("showLoginLink", true);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+        } catch (Exception e) {
+            model.addAttribute("error",
+                    "Registration failed. Please check your information.");
+        }
 
         return "register";
     }
