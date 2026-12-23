@@ -24,6 +24,11 @@ public class PatientService {
         return patientRepository.findAll();
     }
 
+    public List<Patient> searchPatients(String keyword) {
+    return patientRepository
+            .findByNameContainingIgnoreCase(keyword);
+    }
+
     public Patient getPatientById(Long id) {
         return patientRepository.findById(id)
                 .orElseThrow(() ->

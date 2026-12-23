@@ -55,4 +55,10 @@ public class DoctorService {
         doctor.setActive(false);
         doctorRepository.save(doctor);
     }
+    public void activateDoctor(Long id) {
+        Doctor doctor = getDoctorById(id);
+        doctor.setActive(true);
+        doctorRepository.save(doctor);
+    }
+
 }
